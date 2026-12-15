@@ -16,7 +16,7 @@
 | **DarkMatte** | Movies, shows, seasons | Matte grade and a dark gradient, with the logo low on the poster |
 | **DarkMatte Collections** | Collections | The collection name in large spaced capitals, a thin rule and "COLLECTION · N TITLES" |
 | **DarkMatte Logo-Count Collections** | Collections | The logo, a thin rule and the number of titles |
-| **DarkMatte Logo Only Collections** | Collections | Just the logo over the dark fade |
+| **DarkMatte Logo Only Collections** | Collections | The logo with "COLLECTION" under it, no count |
 
 Turn **Add logo** on when you apply the logo templates. TMDB has no collection logos, so
 Posterama uses the logo of the member whose name matches the collection (Alien, Toy Story…).

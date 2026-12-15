@@ -1,13 +1,13 @@
 # DarkMatte Logo Only Collections
-# DarkMatte for collections with nothing but the logo: no rule, no count.
+# DarkMatte for collections: the logo with "COLLECTION" under it, no rule or count.
 # Turn "Add logo" on when applying. TMDB has no collection logos, so
 # Posterama uses the logo of the member that carries the collection's name.
 # With no logo the name is set in large capitals instead.
 # Note: Template ID is determined by the directory name
 
 name: "DarkMatte Logo Only Collections"
-description: "DarkMatte for collections: just the logo over the dark fade"
-version: "1.0"
+description: "DarkMatte for collections: the logo with COLLECTION under it, no count"
+version: "1.1"
 author: "SuFx"
 
 variables:
@@ -72,7 +72,7 @@ steps:
       - "-gravity"
       - "south"
       - "-geometry"
-      - "+0+120"
+      - "+0+180"
       - "-compose"
       - "over"
       - "-composite"
@@ -104,7 +104,31 @@ steps:
       - "-gravity"
       - "south"
       - "-geometry"
-      - "+0+130"
+      - "+0+185"
+      - "-compose"
+      - "over"
+      - "-composite"
+
+  - name: "collection-label"
+    args:
+      - "("
+      - "-background"
+      - "none"
+      - "-fill"
+      - "rgba(255,255,255,0.9)"
+      - "-font"
+      - "{{templateResources}}/fonts/NunitoSans-Bold.ttf"
+      - "+size"
+      - "-pointsize"
+      - "40"
+      - "-kerning"
+      - "20"
+      - "label:COLLECTION"
+      - ")"
+      - "-gravity"
+      - "south"
+      - "-geometry"
+      - "+0+100"
       - "-compose"
       - "over"
       - "-composite"
