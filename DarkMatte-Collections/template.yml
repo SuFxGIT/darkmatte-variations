@@ -1,22 +1,21 @@
 # DarkMatte Collections
-# DarkMatte's matte grade and gradient, made for collections: the collection
-# name in large spaced capitals over the dark fade, a thin rule, and
-# "COLLECTION" under it. Always the name, never a logo.
+# DarkMatte for collections: the same matte grade, gradient and logo placement,
+# with the word COLLECTION under the logo, in DarkMatte's season-label font.
+# Turn "Add logo" on when applying. TMDB has no collection logos, so Posterama
+# uses the logo of the member whose name matches the collection. With no logo,
+# the name is set in capitals in the logo's place.
 # Note: Template ID is determined by the directory name
 
 name: "DarkMatte Collections"
-description: "DarkMatte for collections: the name in large capitals, a thin rule and COLLECTION"
-version: "1.3"
+description: "DarkMatte for collections: the logo with COLLECTION under it"
+version: "2.0"
 author: "SuFx"
 
 variables:
-  # Long names get smaller type and less spacing so they stay on two lines
+  # Long names get smaller type so they stay within the logo's space
   nameSize:
     type: expr
-    value: "title == null ? 96 : title.length <= 8 ? 118 : title.length <= 14 ? 98 : title.length <= 22 ? 82 : 68"
-  nameKerning:
-    type: expr
-    value: "title == null ? 14 : title.length <= 8 ? 22 : title.length <= 14 ? 14 : 6"
+    value: "title == null ? 80 : title.length <= 8 ? 96 : title.length <= 14 ? 80 : title.length <= 22 ? 66 : 56"
 
 steps:
   - name: "darken-base"
@@ -31,8 +30,22 @@ steps:
       - "{{templateResources}}/overlays/defaultGradient.png"
       - "-composite"
 
+  - name: "add-logo"
+    condition: "hasLogo"
+    args:
+      - "("
+      - "{{logoPath}}"
+      - "-resize"
+      - "600x260"
+      - ")"
+      - "-gravity"
+      - "south"
+      - "-geometry"
+      - "+0+175"
+      - "-composite"
+
   - name: "collection-name"
-    condition: "title != null"
+    condition: "!hasLogo && title != null"
     args:
       - "("
       - "-background"
@@ -43,12 +56,8 @@ steps:
       - "{{templateResources}}/fonts/NunitoSans-Bold.ttf"
       - "-pointsize"
       - "{{nameSize}}"
-      - "-kerning"
-      - "{{nameKerning}}"
-      - "-interline-spacing"
-      - "-6"
       - "-size"
-      - "900x"
+      - "600x"
       - "-gravity"
       - "center"
       - "caption:{{title|upper}}"
@@ -58,42 +67,21 @@ steps:
       - "-gravity"
       - "south"
       - "-geometry"
-      - "+0+200"
-      - "-compose"
-      - "over"
+      - "+0+175"
       - "-composite"
 
-  - name: "rule"
+  - name: "collection-label"
     args:
-      - "("
-      - "-size"
-      - "90x3"
-      - "xc:rgba(255,255,255,0.7)"
-      - ")"
-      - "-gravity"
-      - "south"
-      - "-geometry"
-      - "+0+160"
-      - "-composite"
-
-  - name: "label"
-    args:
-      - "("
-      - "-background"
-      - "none"
-      - "-fill"
-      - "rgba(255,255,255,0.75)"
       - "-font"
-      - "{{templateResources}}/fonts/NunitoSans-Regular.ttf"
-      - "+size"
+      - "{{templateResources}}/fonts/NunitoSans-Bold.ttf"
       - "-pointsize"
-      - "32"
+      - "40"
       - "-kerning"
-      - "10"
-      - "label:COLLECTION"
-      - ")"
+      - "6"
+      - "-fill"
+      - "white"
       - "-gravity"
       - "south"
-      - "-geometry"
-      - "+0+96"
-      - "-composite"
+      - "-annotate"
+      - "+0+105"
+      - "COLLECTION"
