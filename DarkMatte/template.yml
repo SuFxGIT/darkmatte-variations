@@ -1,11 +1,12 @@
 # DarkMatte
 # A matte grade (lifted blacks, softened highlights), a dark gradient from the
-# bottom, and the logo low on the poster. Turn "Add logo" on when applying.
+# bottom and the logo low on the poster; season posters get SEASON TWO under a
+# smaller logo. Turn "Add logo" on when applying.
 # Note: Template ID is determined by the directory name
 
 name: "DarkMatte"
 description: "Matte grade and dark gradient with the logo low on the poster"
-version: "1.3"
+version: "3.0"
 author: "SuFx"
 
 steps:
@@ -22,30 +23,63 @@ steps:
       - "-composite"
 
   - name: "add-logo"
-    condition: "hasLogo"
+    condition: "hasLogo && !isSeason"
     args:
       - "("
       - "{{logoPath}}"
       - "-resize"
-      - "600x260"
+      - "520x230"
       - ")"
       - "-gravity"
       - "south"
       - "-geometry"
-      - "+0+{{isSeason ? 205 : 175}}"
+      - "+0+112"
+      - "-compose"
+      - "over"
+      - "-composite"
+
+  - name: "add-logo-season"
+    condition: "hasLogo && isSeason"
+    args:
+      - "("
+      - "{{logoPath}}"
+      - "-resize"
+      - "380x180"
+      - ")"
+      - "-gravity"
+      - "south"
+      - "-geometry"
+      - "+0+145"
+      - "-compose"
+      - "over"
       - "-composite"
 
   - name: "season-label"
     condition: "isSeason"
     args:
-      - "-font"
-      - "{{templateResources}}/fonts/NunitoSans-Bold.ttf"
-      - "-pointsize"
-      - "40"
+      # SEASON TWO: Arimo Regular 36pt, baseline y=1393
+      - "("
+      - "+size"
+      - "-stroke"
+      - "none"
+      - "-strokewidth"
+      - "0"
+      - "-background"
+      - "none"
       - "-fill"
       - "white"
+      - "-font"
+      - "{{templateResources}}/fonts/Arimo-Regular.ttf"
+      - "-pointsize"
+      - "36"
+      - "-kerning"
+      - "2"
+      - "label:{{seasonLabelWords|upper}}"
+      - ")"
       - "-gravity"
       - "south"
-      - "-annotate"
-      - "+0+125"
-      - "{{seasonLabel}}"
+      - "-geometry"
+      - "+0+97"
+      - "-compose"
+      - "over"
+      - "-composite"

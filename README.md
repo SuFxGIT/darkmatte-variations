@@ -13,8 +13,8 @@
 
 | Template | For | What it draws |
 |---|---|---|
-| **DarkMatte** | Movies, shows, seasons | Matte grade and a dark gradient, with the logo low on the poster |
-| **DarkMatte Collections** | Collections | The same design, with "COLLECTION" under the logo |
+| **DarkMatte** | Movies, shows, seasons | Matte grade and a dark gradient, with the logo low on the poster; seasons get SEASON TWO under a smaller logo |
+| **DarkMatte Collections** | Collections | The same design, with the DarkMatte COLLECTION lettering under the logo, tinted with the art's most vivid colour |
 | **DarkMatte Border** | Movies, shows, seasons | DarkMatte with a thin light frame inset from the edge |
 | **DarkMatte Border Collections** | Collections | DarkMatte Collections with the same frame |
 

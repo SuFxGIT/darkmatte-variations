@@ -1,11 +1,10 @@
 # DarkMatte Border
-# DarkMatte (matte grade, dark gradient, logo low on the poster) with a thin,
-# half-transparent white frame inset from the edge. Turn "Add logo" on.
+# DarkMatte with a thin, half-transparent white frame inset from the edge.
 # Note: Template ID is determined by the directory name
 
 name: "DarkMatte Border"
 description: "DarkMatte with a thin light frame inset from the edge"
-version: "1.0"
+version: "3.0"
 author: "SuFx"
 
 steps:
@@ -22,37 +21,70 @@ steps:
       - "-composite"
 
   - name: "add-logo"
-    condition: "hasLogo"
+    condition: "hasLogo && !isSeason"
     args:
       - "("
       - "{{logoPath}}"
       - "-resize"
-      - "600x260"
+      - "520x230"
       - ")"
       - "-gravity"
       - "south"
       - "-geometry"
-      - "+0+{{isSeason ? 205 : 175}}"
+      - "+0+112"
+      - "-compose"
+      - "over"
+      - "-composite"
+
+  - name: "add-logo-season"
+    condition: "hasLogo && isSeason"
+    args:
+      - "("
+      - "{{logoPath}}"
+      - "-resize"
+      - "380x180"
+      - ")"
+      - "-gravity"
+      - "south"
+      - "-geometry"
+      - "+0+145"
+      - "-compose"
+      - "over"
       - "-composite"
 
   - name: "season-label"
     condition: "isSeason"
     args:
-      - "-font"
-      - "{{templateResources}}/fonts/NunitoSans-Bold.ttf"
-      - "-pointsize"
-      - "40"
+      # SEASON TWO: Arimo Regular 36pt, baseline y=1393
+      - "("
+      - "+size"
+      - "-stroke"
+      - "none"
+      - "-strokewidth"
+      - "0"
+      - "-background"
+      - "none"
       - "-fill"
       - "white"
+      - "-font"
+      - "{{templateResources}}/fonts/Arimo-Regular.ttf"
+      - "-pointsize"
+      - "36"
+      - "-kerning"
+      - "2"
+      - "label:{{seasonLabelWords|upper}}"
+      - ")"
       - "-gravity"
       - "south"
-      - "-annotate"
-      - "+0+125"
-      - "{{seasonLabel}}"
+      - "-geometry"
+      - "+0+97"
+      - "-compose"
+      - "over"
+      - "-composite"
 
   - name: "border"
-    # Last, so nothing draws over the frame; +stroke resets the line for any later text.
     args:
+      # Last, so nothing draws over the frame
       - "-fill"
       - "none"
       - "-stroke"
