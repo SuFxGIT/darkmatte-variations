@@ -32,7 +32,7 @@ steps:
       - "-gravity"
       - "south"
       - "-geometry"
-      - "+0+175"
+      - "+0+{{isSeason ? 205 : 175}}"
       - "-composite"
 
   - name: "season-label"
@@ -48,7 +48,7 @@ steps:
       - "south"
       - "-annotate"
       - "+0+125"
-      - "{{seasonName}}"
+      - "{{seasonLabel}}"
 
   - name: "border"
     # Last, so nothing draws over the frame; +stroke resets the line for any later text.
