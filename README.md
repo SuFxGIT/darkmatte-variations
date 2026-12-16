@@ -1,12 +1,12 @@
 <h1 align="center">DarkMatte Variations</h1>
 
 <p align="center">
-  Four dark, matte poster templates for <a href="https://github.com/SuFxGIT/posterama">Posterama</a>:
-  one for titles and three for collections.
+  Three dark, matte poster templates for <a href="https://github.com/SuFxGIT/posterama">Posterama</a>:
+  one for titles and two for collections.
 </p>
 
 <p align="center">
-  <img src="docs/gallery.jpg" alt="The four DarkMatte templates on the Alien collection" width="900">
+  <img src="docs/gallery.jpg" alt="The three DarkMatte templates on the Alien collection" width="900">
 </p>
 
 ## Templates
@@ -14,14 +14,16 @@
 | Template | For | What it draws |
 |---|---|---|
 | **DarkMatte** | Movies, shows, seasons | Matte grade and a dark gradient, with the logo low on the poster |
-| **DarkMatte Collections** | Collections | The collection name in large spaced capitals, a thin rule and "COLLECTION · N TITLES" |
-| **DarkMatte Logo-Count Collections** | Collections | The logo, a thin rule and the number of titles |
-| **DarkMatte Logo Only Collections** | Collections | The logo with "COLLECTION" under it, no count |
+| **DarkMatte Collections** | Collections | The collection name in large spaced capitals, a thin rule and "COLLECTION" |
+| **DarkMatte Logo Only Collections** | Collections | The logo with "COLLECTION" under it |
 
-Turn **Add logo** on when you apply the logo templates. TMDB has no collection logos, so
+Turn **Add logo** on when you apply DarkMatte or Logo Only. TMDB has no collection logos, so
 Posterama uses the logo of the member whose name matches the collection (Alien, Toy Story…).
 When there's no logo, the name is set in large capitals instead, so a poster never comes out
 blank.
+
+All three share the same matte grade and fade, and none of them print the year, ratings or
+title counts: they are design only.
 
 ## Install
 

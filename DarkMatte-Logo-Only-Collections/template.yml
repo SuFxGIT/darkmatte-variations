@@ -7,7 +7,7 @@
 
 name: "DarkMatte Logo Only Collections"
 description: "DarkMatte for collections: the logo with COLLECTION under it, no count"
-version: "1.1"
+version: "1.2"
 author: "SuFx"
 
 variables:
@@ -30,20 +30,6 @@ steps:
   - name: "gradient-overlay"
     args:
       - "{{templateResources}}/overlays/defaultGradient.png"
-      - "-composite"
-
-  - name: "deepen-bottom"
-    args:
-      # A little more dark under the name than DarkMatte gives a logo
-      - "("
-      - "-size"
-      - "1000x620"
-      - "gradient:none-rgba(0,0,0,0.6)"
-      - ")"
-      - "-gravity"
-      - "south"
-      - "-compose"
-      - "over"
       - "-composite"
 
   - name: "add-logo"
