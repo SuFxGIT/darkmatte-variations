@@ -1,12 +1,12 @@
 <h1 align="center">DarkMatte Variations</h1>
 
 <p align="center">
-  A dark, matte poster template for <a href="https://github.com/SuFxGIT/posterama">Posterama</a>,
-  in two versions: one for titles and one for collections.
+  Dark, matte poster templates for <a href="https://github.com/SuFxGIT/posterama">Posterama</a>:
+  DarkMatte for titles and collections, plain or with a thin frame.
 </p>
 
 <p align="center">
-  <img src="docs/gallery.jpg" alt="DarkMatte on Alien (1979) and DarkMatte Collections on the Alien collection" width="700">
+  <img src="docs/gallery.jpg" alt="The four DarkMatte templates on Alien" width="900">
 </p>
 
 ## Templates
@@ -15,8 +15,10 @@
 |---|---|---|
 | **DarkMatte** | Movies, shows, seasons | Matte grade and a dark gradient, with the logo low on the poster |
 | **DarkMatte Collections** | Collections | The same design, with "COLLECTION" under the logo |
+| **DarkMatte Border** | Movies, shows, seasons | DarkMatte with a thin light frame inset from the edge |
+| **DarkMatte Border Collections** | Collections | DarkMatte Collections with the same frame |
 
-Both are design only: no years, ratings or title counts on the art. Turn **Add logo** on when
+All four are design only: no years, ratings or title counts on the art. Turn **Add logo** on when
 you apply them. TMDB has no collection logos, so Posterama uses the logo of the member whose
 name matches the collection (Alien, Toy Story…). When a collection has no logo, its name is
 set in capitals in the logo's place.

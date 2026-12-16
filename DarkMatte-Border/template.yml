@@ -1,0 +1,64 @@
+# DarkMatte Border
+# DarkMatte (matte grade, dark gradient, logo low on the poster) with a thin,
+# half-transparent white frame inset from the edge. Turn "Add logo" on.
+# Note: Template ID is determined by the directory name
+
+name: "DarkMatte Border"
+description: "DarkMatte with a thin light frame inset from the edge"
+version: "1.0"
+author: "SuFx"
+
+steps:
+  - name: "darken-base"
+    args:
+      - "-level"
+      - "-54%,80%"
+      - "-colorspace"
+      - "RGB"
+
+  - name: "gradient-overlay"
+    args:
+      - "{{templateResources}}/overlays/defaultGradient.png"
+      - "-composite"
+
+  - name: "add-logo"
+    condition: "hasLogo"
+    args:
+      - "("
+      - "{{logoPath}}"
+      - "-resize"
+      - "600x260"
+      - ")"
+      - "-gravity"
+      - "south"
+      - "-geometry"
+      - "+0+175"
+      - "-composite"
+
+  - name: "season-label"
+    condition: "isSeason"
+    args:
+      - "-font"
+      - "{{templateResources}}/fonts/NunitoSans-Bold.ttf"
+      - "-pointsize"
+      - "40"
+      - "-fill"
+      - "white"
+      - "-gravity"
+      - "south"
+      - "-annotate"
+      - "+0+125"
+      - "{{seasonName}}"
+
+  - name: "border"
+    # Last, so nothing draws over the frame; +stroke resets the line for any later text.
+    args:
+      - "-fill"
+      - "none"
+      - "-stroke"
+      - "rgba(255,255,255,0.55)"
+      - "-strokewidth"
+      - "3"
+      - "-draw"
+      - "rectangle 32,32 967,1467"
+      - "+stroke"
