@@ -20,6 +20,8 @@
 | **DarkMatte Border Collections** | Collections | DarkMatte Collections with the same frame |
 | **DarkMatte Text** | Movies, shows, seasons | DarkMatte with the title as text in Musikmann's lettering (Arimo Bold capitals, same size and place; long titles continue on a smaller second line). No logo needed |
 | **DarkMatte Pill Collections** | Collections | Musikmann Pill Collections with DarkMatte's grade and fade: the name at the bottom and a white COLLECTION pill at the top centre. No logo needed |
+| **DarkMatte Text B** | Movies, shows, seasons | DarkMatte Text without the grade: the art untouched, Musikmann's fade only at the bottom in DarkMatte's #202020, and the title in Musikmann's lettering |
+| **DarkMatte Pill Collections B** | Collections | DarkMatte Pill Collections without the grade: the art untouched, Musikmann's bottom fade in #202020, the name at the bottom and the COLLECTION pill at the top |
 
 All six are design only: no years, ratings or title counts on the art. Turn **Add logo** on when
 you apply them (DarkMatte Text and DarkMatte Pill Collections set the name instead, so they need no logo). TMDB has no collection logos, so Posterama uses the logo of the member whose
