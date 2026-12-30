@@ -18,10 +18,11 @@
 | **DarkMatte Collections** | Collections | The same design, with the DarkMatte COLLECTION lettering under the logo, tinted with the art's most vivid colour |
 | **DarkMatte Border** | Movies, shows, seasons | DarkMatte with a thin light frame inset from the edge |
 | **DarkMatte Border Collections** | Collections | DarkMatte Collections with the same frame |
-| **DarkMatte Text** | Movies, shows, seasons | DarkMatte with the title set as text where the logo goes; long titles split onto a smaller second line, as in Musikmann. No logo needed |
+| **DarkMatte Text** | Movies, shows, seasons | DarkMatte with the title as text in Musikmann's lettering (Arimo Bold capitals, same size and place; long titles continue on a smaller second line). No logo needed |
+| **DarkMatte Pill Collections** | Collections | Musikmann Pill Collections with DarkMatte's grade and fade: the name at the bottom and a white COLLECTION pill at the top centre. No logo needed |
 
 All six are design only: no years, ratings or title counts on the art. Turn **Add logo** on when
-you apply them (DarkMatte Text sets the title instead, so it needs no logo). TMDB has no collection logos, so Posterama uses the logo of the member whose
+you apply them (DarkMatte Text and DarkMatte Pill Collections set the name instead, so they need no logo). TMDB has no collection logos, so Posterama uses the logo of the member whose
 name matches the collection (Alien, Toy Story…). When a collection has no logo, its name is
 set in capitals in the logo's place.
 

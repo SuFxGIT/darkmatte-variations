@@ -1,0 +1,106 @@
+# DarkMatte Pill Collections
+# Musikmann Pill Collections with DarkMatte's look: the matte grade and dark gradient
+# instead of the black band, the name in Musikmann's lettering at the bottom and the white
+# COLLECTION pill at the top centre, where the ratings bar sits on movie posters.
+# Note: Template ID is determined by the directory name
+
+name: "DarkMatte Pill Collections"
+description: "DarkMatte grade and fade with the name at the bottom and a COLLECTION pill at the top"
+version: "1.0"
+author: "SuFx"
+
+steps:
+  - name: "darken-base"
+    args:
+      - "-level"
+      - "-54%,80%"
+      - "-colorspace"
+      - "RGB"
+
+  - name: "gradient-overlay"
+    args:
+      - "{{templateResources}}/overlays/defaultGradient.png"
+      - "-composite"
+
+  - name: "title-line-1"
+    condition: "titleLine1 != null"
+    args:
+      # Title (or the first part of a long one): Arimo Bold 100pt squeezed to 95.5%,
+      # shrunk only if wider than 870px
+      - "("
+      - "+size"
+      - "-stroke"
+      - "none"
+      - "-strokewidth"
+      - "0"
+      - "-background"
+      - "none"
+      - "-fill"
+      - "white"
+      - "-font"
+      - "{{templateResources}}/fonts/Arimo-Bold.ttf"
+      - "-pointsize"
+      - "100"
+      - "-kerning"
+      - "0"
+      - "label:{{titleLine1|upper}}"
+      - "-resize"
+      - "95.5%x100%!"
+      - "-resize"
+      - "870x>"
+      - ")"
+      - "-gravity"
+      - "south"
+      - "-geometry"
+      - "+0+127"
+      - "-compose"
+      - "over"
+      - "-composite"
+
+  - name: "title-line-2"
+    condition: "(titleLine1 != null) && titleLine2 != ''"
+    args:
+      # The rest of a long title, half size: Arimo Bold 50pt squeezed to 93%
+      - "("
+      - "+size"
+      - "-stroke"
+      - "none"
+      - "-strokewidth"
+      - "0"
+      - "-background"
+      - "none"
+      - "-fill"
+      - "white"
+      - "-font"
+      - "{{templateResources}}/fonts/Arimo-Bold.ttf"
+      - "-pointsize"
+      - "50"
+      - "-kerning"
+      - "0"
+      - "label:{{titleLine2|upper}}"
+      - "-resize"
+      - "93%x100%!"
+      - "-resize"
+      - "870x>"
+      - ")"
+      - "-gravity"
+      - "south"
+      - "-geometry"
+      - "+0+87"
+      - "-compose"
+      - "over"
+      - "-composite"
+
+  - name: "pill"
+    args:
+      # The COLLECTION pill, top centre, 34 px from the top like the overlays
+      - "("
+      - "{{templateResources}}/pill.png"
+      - ")"
+      - "-gravity"
+      - "north"
+      - "-geometry"
+      - "+0+34"
+      - "-compose"
+      - "over"
+      - "-composite"
